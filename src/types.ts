@@ -1,6 +1,7 @@
 export type Position = 'QB' | 'RB' | 'WR' | 'TE' | 'DST';
-export type SlotType = 'QB' | 'RB' | 'WR' | 'TE' | 'DST' | 'FLEX';
-export type Tab = 'ALL' | 'QB' | 'RB' | 'WR' | 'TE' | 'DST' | 'TARGETS' | 'ROSTER' | 'STRATEGY';
+export type SlotType = 'QB' | 'RB' | 'WR' | 'TE' | 'DST' | 'FLEX' | 'BENCH';
+export type Tab = 'DRAFT_TRACKER' | 'MOCK_OPPONENTS';
+export type SubTab = 'ALL' | 'QB' | 'RB' | 'WR' | 'TE' | 'DST' | 'TARGETS' | 'ROSTER' | 'STRATEGY';
 
 export interface Target {
   id: string;
@@ -8,6 +9,8 @@ export interface Target {
   pos: Position;
   target: number;
   notes?: string;
+  tier?: number;
+  sleeper?: boolean;
 }
 
 export interface Won {
@@ -37,7 +40,8 @@ export interface Strategy {
 }
 
 export const POSITIONS: Position[] = ['QB', 'RB', 'WR', 'TE', 'DST'];
-export const TABS: Tab[] = ['ALL', 'QB', 'RB', 'WR', 'TE', 'DST', 'TARGETS', 'ROSTER', 'STRATEGY'];
+export const MAIN_TABS: Tab[] = ['DRAFT_TRACKER', 'MOCK_OPPONENTS'];
+export const SUB_TABS: SubTab[] = ['ALL', 'QB', 'RB', 'WR', 'TE', 'DST', 'TARGETS', 'ROSTER', 'STRATEGY'];
 
 export const ROSTER_SLOTS: Record<SlotType, number> = {
   QB: 1,
@@ -46,6 +50,7 @@ export const ROSTER_SLOTS: Record<SlotType, number> = {
   TE: 1,
   DST: 1,
   FLEX: 2,
+  BENCH: 5,
 };
 
 export const DEFAULT_STRATEGY: Strategy = {
