@@ -39,8 +39,12 @@ function App() {
     const savedWon = localStorage.getItem('draft_won');
     const savedNotes = localStorage.getItem('draft_notes');
     const savedTab = localStorage.getItem('draft_tab');
+    const savedMainTab = localStorage.getItem('draft_main_tab');
     const savedTargets = localStorage.getItem('draft_targets');
     const savedStrategy = localStorage.getItem('draft_strategy');
+    const savedQuickAddCollapsed = localStorage.getItem('draft_quick_add_collapsed');
+    const savedTierFilter = localStorage.getItem('draft_tier_filter');
+    const savedSleeperFilter = localStorage.getItem('draft_sleeper_filter');
     const savedVersion = localStorage.getItem('draft_version');
 
     try {
@@ -49,6 +53,7 @@ function App() {
         if (savedWon) setWonPlayers(JSON.parse(savedWon));
         if (savedNotes) setNotes(savedNotes);
         if (savedTab) setActiveTab(savedTab as SubTab);
+        if (savedMainTab) setMainTab(savedMainTab as Tab);
         if (savedTargets) {
           const parsedTargets = JSON.parse(savedTargets);
           setTargets(parsedTargets.length > 0 ? parsedTargets : SUGGESTED_TARGETS);
@@ -56,6 +61,9 @@ function App() {
           setTargets(SUGGESTED_TARGETS);
         }
         if (savedStrategy) setStrategy(JSON.parse(savedStrategy));
+        if (savedQuickAddCollapsed !== null) setQuickAddCollapsed(JSON.parse(savedQuickAddCollapsed));
+        if (savedTierFilter !== null) setTierFilter(JSON.parse(savedTierFilter));
+        if (savedSleeperFilter !== null) setSleeperFilter(JSON.parse(savedSleeperFilter));
       } else {
         setTargets(SUGGESTED_TARGETS);
         localStorage.setItem('draft_version', '1');
@@ -90,6 +98,22 @@ function App() {
   useEffect(() => {
     localStorage.setItem('draft_strategy', JSON.stringify(strategy));
   }, [strategy]);
+
+  useEffect(() => {
+    localStorage.setItem('draft_main_tab', mainTab);
+  }, [mainTab]);
+
+  useEffect(() => {
+    localStorage.setItem('draft_quick_add_collapsed', JSON.stringify(quickAddCollapsed));
+  }, [quickAddCollapsed]);
+
+  useEffect(() => {
+    localStorage.setItem('draft_tier_filter', JSON.stringify(tierFilter));
+  }, [tierFilter]);
+
+  useEffect(() => {
+    localStorage.setItem('draft_sleeper_filter', JSON.stringify(sleeperFilter));
+  }, [sleeperFilter]);
 
   useEffect(() => {
     if (showPriceModal && modalInputRef.current) {
